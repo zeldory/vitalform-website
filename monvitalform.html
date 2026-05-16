@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vitalform développe des programmes digitaux structurés de bien-être et de renforcement physique, accessibles depuis votre espace membre personnel.">
+<title>Vitalform — Programmes digitaux de bien-être structurés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-base: #f5f1ea;
+  --bg-cream: #ebe5d8;
+  --bg-paper: #fffef9;
+  --ink: #1a2820;
+  --ink-soft: #3d4b42;
+  --ink-mute: #6b7770;
+  --ink-faded: #97a098;
+  --forest: #1f3a2f;
+  --forest-deep: #142519;
+  --moss: #4a7058;
+  --sage: #98ab9c;
+  --coral: #e85d3a;
+  --coral-deep: #c54123;
+  --amber: #d4a574;
+  --gold: #b8924a;
+  --line: #d9d2c4;
+  --line-soft: #e8e2d3;
+  --shadow-soft: 0 1px 2px rgba(20,37,25,0.04), 0 8px 24px rgba(20,37,25,0.06);
+  --shadow-mid: 0 4px 12px rgba(20,37,25,0.08), 0 24px 48px rgba(20,37,25,0.10);
+  --shadow-deep: 0 20px 60px rgba(20,37,25,0.18), 0 4px 12px rgba(20,37,25,0.08);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Geist', -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+.serif { font-family: 'Fraunces', Georgia, serif; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Texture grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.15 0 0 0 0 0.12 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+/* ============ HEADER ============ */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(245,241,234,0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.logo-glyph {
+  width: 36px;
+  height: 36px;
+  position: relative;
+}
+
+.logo-name {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--forest-deep);
+}
+
+.logo-name::after {
+  content: '.';
+  color: var(--coral);
+}
+
+.nav-menu {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-menu a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-menu a:not(.nav-cta)::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s;
+}
+
+.nav-menu a:not(.nav-cta):hover::after { transform: scaleX(1); transform-origin: left; }
+.nav-menu a:hover { color: var(--ink); }
+
+.nav-cta {
+  background: var(--ink);
+  color: var(--bg-paper) !important;
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.nav-cta:hover {
+  background: var(--forest-deep);
+  transform: translateY(-1px);
+}
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  padding: 96px 0 120px;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(74,112,88,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--moss);
+  margin-bottom: 28px;
+  font-weight: 500;
+}
+
+.hero-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--coral);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(232,93,58,0.2);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 4px rgba(232,93,58,0.2); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(232,93,58,0); }
+}
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -2.5px;
+  font-weight: 500;
+  margin-bottom: 32px;
+  color: var(--forest-deep);
+  font-variation-settings: "opsz" 96;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--coral);
+  font-weight: 400;
+}
+
+.hero h1 .underline {
+  position: relative;
+  display: inline-block;
+}
+
+.hero h1 .underline::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: var(--amber);
+  opacity: 0.4;
+  z-index: -1;
+  border-radius: 4px;
+}
+
+.hero-lead {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-bottom: 40px;
+  max-width: 540px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 64px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--bg-paper);
+}
+
+.btn-primary:hover {
+  background: var(--forest-deep);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-mid);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-paper);
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.btn-arrow {
+  transition: transform 0.2s;
+}
+
+.btn:hover .btn-arrow { transform: translateX(3px); }
+
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  max-width: 580px;
+}
+
+.hero-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-meta-value {
+  font-family: 'Fraunces', serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--forest-deep);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.hero-meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink-mute);
+}
+
+/* ============ HERO VISUAL ============ */
+.hero-visual {
+  position: relative;
+  height: 580px;
+}
+
+.hero-visual-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Floating phone mockup */
+.phone-3d {
+  position: relative;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 40px 60px rgba(20,37,25,0.25));
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(-6deg) translateY(-12px); }
+}
+
+/* Decorative SVG orbits */
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit-1 {
+  width: 540px;
+  height: 540px;
+  border: 1px dashed rgba(74,112,88,0.25);
+  border-radius: 50%;
+  animation: spin 60s linear infinite;
+}
+
+.orbit-2 {
+  width: 380px;
+  height: 380px;
+  border: 1px dashed rgba(184,146,74,0.3);
+  border-radius: 50%;
+  animation: spin 40s linear infinite reverse;
+}
+
+@keyframes spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.orbit-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--coral);
+  border-radius: 50%;
+  top: -6px;
+  left: 50%;
+  margin-left: -6px;
+  box-shadow: 0 0 0 4px rgba(232,93,58,0.2);
+}
+
+.orbit-2 .orbit-dot {
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(184,146,74,0.2);
+}
+
+/* Floating notification cards */
+.notif-card {
+  position: absolute;
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-mid);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+  animation: floatCard 5s ease-in-out infinite;
+}
+
+.notif-card-1 {
+  top: 8%;
+  right: -10px;
+  animation-delay: 0.5s;
+}
+
+.notif-card-2 {
+  bottom: 12%;
+  left: -20px;
+  animation-delay: 2s;
+}
+
+.notif-card-3 {
+  top: 45%;
+  right: -40px;
+  animation-delay: 3.5s;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.notif-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.notif-icon-green { background: rgba(74,112,88,0.15); color: var(--moss); }
+.notif-icon-coral { background: rgba(232,93,58,0.15); color: var(--coral); }
+.notif-icon-gold { background: rgba(184,146,74,0.15); color: var(--gold); }
+
+.notif-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.notif-sub {
+  font-size: 10px;
+  color: var(--ink-mute);
+  margin-top: 2px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ============ MARQUEE / TRUST BAR ============ */
+.marquee {
+  background: var(--forest-deep);
+  color: var(--bg-cream);
+  padding: 24px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 60px;
+  animation: scroll-x 30s linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes scroll-x {
+  to { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.3px;
+  color: var(--bg-cream);
+}
+
+.marquee-item .star {
+  color: var(--amber);
+  font-size: 24px;
+}
+
+/* ============ SECTIONS GENERIC ============ */
+section { position: relative; padding: 120px 0; }
+
+.section-cream { background: var(--bg-cream); }
+.section-paper { background: var(--bg-paper); }
+.section-dark { background: var(--forest-deep); color: var(--bg-cream); }
+
+.section-header {
+  max-width: 720px;
+  margin: 0 auto 80px;
+  text-align: center;
+}
+
+.section-header.left {
+  text-align: left;
+  margin: 0 0 64px;
+  max-width: 640px;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--moss);
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--moss);
+}
+
+.section-dark .section-eyebrow { color: var(--amber); }
+.section-dark .section-eyebrow::before { background: var(--amber); }
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  font-weight: 500;
+  color: var(--forest-deep);
+  margin-bottom: 20px;
+}
+
+.section-dark .section-title { color: var(--bg-paper); }
+
+.section-title em {
+  font-style: italic;
+  color: var(--coral);
+}
+
+.section-lead {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-header.left .section-lead { margin-left: 0; }
+.section-dark .section-lead { color: var(--sage); }
+
+/* ============ PILLARS ============ */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.pillar {
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 48px 36px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.pillar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(74,112,88,0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.pillar:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-deep);
+  border-color: var(--moss);
+}
+
+.pillar:hover::before { opacity: 1; }
+
+.pillar-number {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--coral);
+  font-style: italic;
+  margin-bottom: 32px;
+  display: block;
+}
+
+.pillar-illu {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.pillar h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+  color: var(--forest-deep);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.pillar p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* ============ PRODUCT SECTION ============ */
+.product-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.product-features {
+  list-style: none;
+}
+
+.feature-row {
+  display: flex;
+  gap: 24px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+
+.feature-row:last-child { border-bottom: 1px solid var(--line); }
+
+.feature-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-mute);
+  letter-spacing: 1px;
+  flex-shrink: 0;
+  margin-top: 4px;
+  width: 32px;
+}
+
+.feature-body h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: var(--forest-deep);
+  margin-bottom: 8px;
+}
+
+.feature-body p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* Platform mockup visual */
+.product-visual {
+  position: relative;
+}
+
+.platform-screenshot {
+  background: var(--bg-paper);
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+  position: relative;
+  transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
+  transition: transform 0.5s;
+}
+
+.platform-screenshot:hover {
+  transform: perspective(1200px) rotateY(-2deg) rotateX(1deg);
+}
+
+.platform-screenshot-bar {
+  background: var(--bg-cream);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.window-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.window-dot:nth-child(1) { background: #ed6d5e; }
+.window-dot:nth-child(2) { background: #f5bf4f; }
+.window-dot:nth-child(3) { background: #62c554; }
+
+.platform-screenshot-url {
+  flex: 1;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-mute);
+  background: var(--bg-paper);
+  padding: 4px 16px;
+  border-radius: 99px;
+  margin-left: 16px;
+  border: 1px solid var(--line-soft);
+}
+
+.platform-content {
+  padding: 32px;
+}
+
+/* ============ JOURNEY ============ */
+.journey-flow {
+  position: relative;
+  padding: 48px 0;
+}
+
+.journey-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  position: relative;
+}
+
+.journey-track::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--moss) 20%, var(--moss) 80%, transparent 100%);
+}
+
+.journey-node {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+.journey-node-circle {
+  width: 56px;
+  height: 56px;
+  background: var(--bg-paper);
+  border: 2px solid var(--moss);
+  border-radius: 50%;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--forest-deep);
+  position: relative;
+}
+
+.journey-node-circle::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px dashed var(--moss);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+.journey-node:nth-child(even) .journey-node-circle {
+  background: var(--coral);
+  color: var(--bg-paper);
+  border-color: var(--coral);
+}
+
+.journey-node:nth-child(even) .journey-node-circle::after {
+  border-color: var(--coral);
+}
+
+.journey-node h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--forest-deep);
+  margin-bottom: 10px;
+  letter-spacing: -0.4px;
+}
+
+.journey-node p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ============ PLATFORM DEEP DIVE ============ */
+.platform-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 80px;
+}
+
+.platform-feature {
+  background: rgba(255,254,249,0.6);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.platform-feature.dark {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--bg-cream);
+}
+
+.platform-feature-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--moss);
+  font-weight: 500;
+}
+
+.platform-feature.dark .platform-feature-tag { color: var(--amber); }
+
+.platform-feature h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+  color: var(--forest-deep);
+}
+
+.platform-feature.dark h3 { color: var(--bg-paper); }
+
+.platform-feature p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.platform-feature.dark p { color: var(--sage); }
+
+/* Mini dashboard inside cards */
+.mini-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.mini-stat {
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.platform-feature.dark .mini-stat {
+  background: rgba(255,254,249,0.08);
+  border-color: rgba(184,146,74,0.3);
+}
+
+.mini-stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--ink-mute);
+  margin-bottom: 6px;
+}
+
+.platform-feature.dark .mini-stat-label { color: var(--sage); }
+
+.mini-stat-value {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--forest-deep);
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.platform-feature.dark .mini-stat-value { color: var(--bg-paper); }
+
+.mini-stat-trend {
+  font-size: 11px;
+  color: var(--moss);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.platform-feature.dark .mini-stat-trend { color: var(--amber); }
+
+/* Calendar mini */
+.calendar-mini {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-mute);
+  font-weight: 500;
+}
+
+.cal-cell.done {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: var(--bg-paper);
+}
+
+.cal-cell.today {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--bg-paper);
+  box-shadow: 0 0 0 3px rgba(232,93,58,0.2);
+}
+
+.cal-cell.future {
+  opacity: 0.4;
+}
+
+/* ============ PROGRAM MODULES ============ */
+.modules-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.module-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.module-row:hover {
+  transform: translateX(4px);
+  border-color: var(--moss);
+  box-shadow: var(--shadow-soft);
+}
+
+.module-row.current {
+  border-color: var(--coral);
+  background: linear-gradient(135deg, rgba(232,93,58,0.06) 0%, var(--bg-paper) 100%);
+  border-width: 2px;
+}
+
+.module-status {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.module-status.done { background: var(--moss); color: var(--bg-paper); }
+.module-status.now { background: var(--coral); color: var(--bg-paper); }
+.module-status.locked { background: var(--line); color: var(--ink-mute); }
+
+.module-body { flex: 1; }
+.module-title {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--forest-deep);
+  margin-bottom: 3px;
+  letter-spacing: -0.3px;
+}
+
+.module-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.3px;
+}
+
+.module-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  background: var(--bg-cream);
+  border-radius: 99px;
+}
+
+/* ============ TRUST GRID ============ */
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.trust-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  padding: 36px 28px;
+  border-radius: 20px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.trust-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-mid);
+}
+
+.trust-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--bg-cream);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  color: var(--moss);
+}
+
+.trust-card h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--forest-deep);
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.trust-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ============ ABOUT NARRATIVE ============ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-prose {
+  font-family: 'Fraunces', serif;
+  font-size: 21px;
+  line-height: 1.55;
+  color: var(--bg-cream);
+  letter-spacing: -0.3px;
+  font-weight: 400;
+}
+
+.about-prose p { margin-bottom: 24px; }
+
+.about-prose .lead-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 88px;
+  line-height: 0.85;
+  float: left;
+  margin-right: 14px;
+  margin-top: 6px;
+  font-style: italic;
+  color: var(--coral);
+  font-weight: 500;
+}
+
+.about-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fact-card {
+  background: rgba(255,254,249,0.06);
+  border: 1px solid rgba(232,229,216,0.15);
+  border-radius: 16px;
+  padding: 24px 28px;
+}
+
+.fact-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--amber);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.fact-value {
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  color: var(--bg-paper);
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+  font-weight: 500;
+}
+
+/* ============ FAQ ============ */
+.faq-stack {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+  transition: all 0.3s;
+}
+
+.faq-q {
+  width: 100%;
+  padding: 28px 0;
+  background: none;
+  border: none;
+  text-align: left;
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--forest-deep);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+  transition: color 0.2s;
+}
+
+.faq-q:hover { color: var(--coral); }
+
+.faq-toggle {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s;
+  background: var(--bg-paper);
+}
+
+.faq-toggle::before,
+.faq-toggle::after {
+  content: '';
+  position: absolute;
+  background: var(--ink);
+  transition: all 0.3s;
+}
+
+.faq-toggle::before {
+  width: 12px;
+  height: 1.5px;
+}
+
+.faq-toggle::after {
+  width: 1.5px;
+  height: 12px;
+}
+
+.faq-item.open .faq-toggle {
+  background: var(--coral);
+  border-color: var(--coral);
+  transform: rotate(180deg);
+}
+
+.faq-item.open .faq-toggle::before { background: var(--bg-paper); }
+.faq-item.open .faq-toggle::after { height: 0; }
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-item.open .faq-a { max-height: 600px; }
+
+.faq-a-inner {
+  padding: 0 0 32px;
+  max-width: 700px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* ============ CONTACT ============ */
+.contact-stage {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.contact-card {
+  background: var(--forest-deep);
+  color: var(--bg-cream);
+  border-radius: 28px;
+  padding: 56px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(232,93,58,0.25) 0%, transparent 70%);
+}
+
+.contact-card-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--amber);
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.contact-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 38px;
+  line-height: 1.05;
+  letter-spacing: -1.2px;
+  font-weight: 500;
+  color: var(--bg-paper);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.contact-card > p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--sage);
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.contact-info-list {
+  list-style: none;
+  position: relative;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(232,229,216,0.12);
+}
+
+.contact-info-item:last-child { padding-bottom: 0; }
+
+.contact-info-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: rgba(232,229,216,0.08);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--amber);
+}
+
+.contact-info-text {
+  flex: 1;
+}
+
+.contact-info-text strong {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--sage);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.contact-info-text span,
+.contact-info-text a {
+  font-size: 15px;
+  color: var(--bg-paper);
+  text-decoration: none;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.contact-info-text a:hover { color: var(--amber); }
+
+.contact-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-aside-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 32px;
+}
+
+.contact-aside-card h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--forest-deep);
+  margin-bottom: 12px;
+  letter-spacing: -0.4px;
+}
+
+.contact-aside-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+}
+
+.contact-mail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--ink);
+  color: var(--bg-paper);
+  padding: 14px 22px;
+  border-radius: 99px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  border: 1px solid var(--ink);
+}
+
+.contact-mail-btn:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+  transform: translateY(-2px);
+}
+
+/* ============ FOOTER ============ */
+footer {
+  background: var(--ink);
+  color: var(--bg-cream);
+  padding: 80px 0 32px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 64px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid rgba(232,229,216,0.12);
+}
+
+.footer-brand .logo-name { color: var(--bg-paper); }
+.footer-brand .logo-name::after { color: var(--coral); }
+
+.footer-brand-text {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--sage);
+  margin-top: 20px;
+  margin-bottom: 28px;
+  max-width: 340px;
+  letter-spacing: -0.2px;
+}
+
+.footer-corp {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-faded);
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+}
+
+.footer-col h5 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--amber);
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 12px; }
+
+.footer-col a {
+  color: var(--sage);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover { color: var(--bg-paper); }
+
+.footer-bottom {
+  padding-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-faded);
+  letter-spacing: 0.5px;
+}
+
+/* ============ LEGAL PAGES ============ */
+.legal-page {
+  display: none;
+  padding: 100px 0;
+  background: var(--bg-paper);
+}
+
+.legal-page:target { display: block; }
+
+.legal-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.legal-inner h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 48px;
+  font-weight: 500;
+  letter-spacing: -1.2px;
+  color: var(--forest-deep);
+  margin-bottom: 40px;
+}
+
+.legal-inner h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--forest-deep);
+  margin: 40px 0 14px;
+  letter-spacing: -0.4px;
+}
+
+.legal-inner p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 48px;
+  padding: 12px 22px;
+  background: var(--bg-cream);
+  color: var(--forest-deep);
+  border-radius: 99px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  transition: all 0.2s;
+}
+
+.legal-back:hover {
+  background: var(--ink);
+  color: var(--bg-paper);
+  border-color: var(--ink);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1024px) {
+  .hero-grid, .product-stage, .platform-feature-grid, .about-grid { grid-template-columns: 1fr; gap: 64px; }
+  .hero-visual { height: 480px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .pillars-grid, .trust-grid { grid-template-columns: 1fr 1fr; }
+  .contact-stage { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .container { padding: 0 20px; }
+  .nav-menu a:not(.nav-cta) { display: none; }
+  .hero { padding: 64px 0 80px; }
+  .hero h1 { font-size: 44px; letter-spacing: -1.5px; }
+  .hero-lead { font-size: 17px; }
+  .hero-meta { grid-template-columns: 1fr; gap: 20px; }
+  .hero-meta-value { font-size: 26px; }
+  section { padding: 80px 0; }
+  .pillars-grid, .trust-grid { grid-template-columns: 1fr; }
+  .journey-track { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  .journey-track::before { display: none; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .section-title { font-size: 32px; }
+  .faq-q { font-size: 18px; }
+  .contact-card { padding: 40px 28px; }
+  .contact-card h3 { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="nav">
+      <a href="#" class="logo">
+        <svg class="logo-glyph" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1f3a2f"/>
+              <stop offset="100%" stop-color="#4a7058"/>
+            </linearGradient>
+          </defs>
+          <circle cx="18" cy="18" r="16" fill="url(#logoGrad)"/>
+          <path d="M11 13 L18 25 L25 13" stroke="#fffef9" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="10" r="1.8" fill="#e85d3a"/>
+        </svg>
+        <span class="logo-name">Vitalform</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="#approche">Approche</a></li>
+        <li><a href="#produit">Produit</a></li>
+        <li><a href="#plateforme">Plateforme</a></li>
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact" class="nav-cta">Nous écrire</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          Lancement officiel · Été 2026
+        </div>
+        <h1>
+          Le bien-être qui<br>
+          <em>tient ses promesses,</em><br>
+          <span class="underline">jour après jour.</span>
+        </h1>
+        <p class="hero-lead">
+          Vitalform conçoit des programmes digitaux structurés d'exercices physiques et de bien-être, livrés sur une plateforme privée où chaque journée est pensée pour vous faire avancer — sans surcharge, sans culpabilisation, sans superflu.
+        </p>
+        <div class="hero-actions">
+          <a href="#produit" class="btn btn-primary">
+            Découvrir la méthode
+            <svg class="btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost">Nous écrire</a>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <div class="hero-meta-value">28<span style="font-size:18px; color:var(--ink-mute);"> jours</span></div>
+            <div class="hero-meta-label">Durée des programmes</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-value">5–10<span style="font-size:18px; color:var(--ink-mute);"> min/jour</span></div>
+            <div class="hero-meta-label">Engagement quotidien</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-value">30<span style="font-size:18px; color:var(--ink-mute);"> jours</span></div>
+            <div class="hero-meta-label">Garantie remboursée</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO VISUAL -->
+      <div class="hero-visual">
+        <div class="hero-visual-stage">
+          <div class="orbit orbit-1">
+            <div class="orbit-dot"></div>
+          </div>
+          <div class="orbit orbit-2">
+            <div class="orbit-dot"></div>
+          </div>
+
+          <!-- 3D-style phone mockup -->
+          <div class="phone-3d">
+            <svg width="320" height="520" viewBox="0 0 320 520" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="phoneFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1a2820"/>
+                  <stop offset="100%" stop-color="#0f1c14"/>
+                </linearGradient>
+                <linearGradient id="phoneScreen" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fffef9"/>
+                  <stop offset="100%" stop-color="#f5f1ea"/>
+                </linearGradient>
+                <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1f3a2f"/>
+                  <stop offset="100%" stop-color="#4a7058"/>
+                </linearGradient>
+                <linearGradient id="coralGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#e85d3a"/>
+                  <stop offset="100%" stop-color="#c54123"/>
+                </linearGradient>
+                <filter id="phoneShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="8"/>
+                </filter>
+              </defs>
+
+              <!-- Phone outer frame -->
+              <rect x="6" y="6" width="308" height="508" rx="44" fill="url(#phoneFrame)"/>
+              <rect x="10" y="10" width="300" height="500" rx="40" fill="#0a130c"/>
+
+              <!-- Screen -->
+              <rect x="16" y="16" width="288" height="488" rx="34" fill="url(#phoneScreen)"/>
+
+              <!-- Notch -->
+              <rect x="125" y="22" width="70" height="22" rx="11" fill="#0a130c"/>
+
+              <!-- Top bar -->
+              <text x="40" y="65" font-family="JetBrains Mono" font-size="9" font-weight="500" fill="#6b7770" letter-spacing="0.8">9:41</text>
+              <circle cx="265" cy="60" r="2" fill="#6b7770"/>
+              <circle cx="273" cy="60" r="2" fill="#6b7770" opacity="0.5"/>
+              <rect x="280" y="55" width="14" height="10" rx="2" stroke="#6b7770" stroke-width="0.8" fill="none"/>
+              <rect x="281.5" y="56.5" width="9" height="7" rx="1" fill="#6b7770"/>
+
+              <!-- Header -->
+              <text x="32" y="100" font-family="JetBrains Mono" font-size="9" font-weight="500" fill="#97a098" letter-spacing="1">VITALFORM</text>
+              <text x="32" y="132" font-family="Fraunces" font-size="22" font-weight="500" fill="#142519" letter-spacing="-0.5">Bonjour, Marc</text>
+              <text x="32" y="152" font-family="Geist" font-size="11" fill="#3d4b42">Jour 12 sur 28 — bonne régularité</text>
+
+              <!-- Avatar -->
+              <circle cx="278" cy="120" r="18" fill="#ebe5d8" stroke="#1f3a2f" stroke-width="1.5"/>
+              <text x="278" y="125" font-family="Fraunces" font-size="14" font-weight="600" fill="#1f3a2f" text-anchor="middle">M</text>
+
+              <!-- Big progress card -->
+              <rect x="24" y="172" width="272" height="120" rx="20" fill="url(#progressGrad)"/>
+              <text x="40" y="196" font-family="JetBrains Mono" font-size="9" font-weight="500" fill="#fffef9" opacity="0.7" letter-spacing="1">PROGRAMME EN COURS</text>
+              <text x="40" y="232" font-family="Fraunces" font-size="34" font-weight="600" fill="#fffef9" letter-spacing="-1">43%</text>
+              <text x="40" y="252" font-family="Geist" font-size="11" fill="#fffef9" opacity="0.8">Renforcement structurel</text>
+
+              <!-- Progress bar -->
+              <rect x="40" y="266" width="240" height="6" rx="3" fill="rgba(255,254,249,0.15)"/>
+              <rect x="40" y="266" width="103" height="6" rx="3" fill="#e85d3a"/>
+
+              <!-- Decorative circle -->
+              <circle cx="262" cy="220" r="22" fill="rgba(255,254,249,0.08)" stroke="#fffef9" stroke-width="1.5" stroke-dasharray="100" stroke-dashoffset="57" transform="rotate(-90 262 220)"/>
+              <text x="262" y="225" font-family="JetBrains Mono" font-size="11" font-weight="600" fill="#fffef9" text-anchor="middle">12/28</text>
+
+              <!-- Today's lesson -->
+              <text x="32" y="320" font-family="JetBrains Mono" font-size="9" font-weight="500" fill="#6b7770" letter-spacing="1">AUJOURD'HUI · 12</text>
+
+              <rect x="24" y="332" width="272" height="76" rx="16" fill="#fffef9" stroke="#d9d2c4" stroke-width="1"/>
+              <rect x="36" y="346" width="48" height="48" rx="12" fill="#ebe5d8"/>
+              <path d="M50 366 L60 366 L60 358 L70 370 L60 382 L60 374 L50 374 Z" fill="#1f3a2f"/>
+              <text x="98" y="356" font-family="Fraunces" font-size="14" font-weight="600" fill="#142519">Tonification ciblée</text>
+              <text x="98" y="372" font-family="Geist" font-size="11" fill="#3d4b42">Vidéo guidée + exercice</text>
+              <text x="98" y="389" font-family="JetBrains Mono" font-size="9" fill="#6b7770" letter-spacing="0.3">8 MIN · MODULE 2/3</text>
+              <circle cx="278" cy="370" r="14" fill="#4a7058"/>
+              <path d="M272 370 l4 4 8-8" stroke="#fffef9" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+              <!-- Stats grid -->
+              <rect x="24" y="424" width="129" height="64" rx="14" fill="#fffef9" stroke="#d9d2c4" stroke-width="1"/>
+              <text x="36" y="442" font-family="JetBrains Mono" font-size="8" font-weight="500" fill="#6b7770" letter-spacing="0.6">SÉRIE EN COURS</text>
+              <text x="36" y="466" font-family="Fraunces" font-size="22" font-weight="600" fill="#142519" letter-spacing="-0.5">12 jours</text>
+              <text x="36" y="481" font-family="JetBrains Mono" font-size="8" fill="#4a7058">▲ +2 vs sem. -1</text>
+
+              <rect x="167" y="424" width="129" height="64" rx="14" fill="#fffef9" stroke="#d9d2c4" stroke-width="1"/>
+              <text x="179" y="442" font-family="JetBrains Mono" font-size="8" font-weight="500" fill="#6b7770" letter-spacing="0.6">TEMPS PRATIQUÉ</text>
+              <text x="179" y="466" font-family="Fraunces" font-size="22" font-weight="600" fill="#142519" letter-spacing="-0.5">1h 36</text>
+              <text x="179" y="481" font-family="JetBrains Mono" font-size="8" fill="#e85d3a">▲ +12% cette sem.</text>
+            </svg>
+          </div>
+
+          <!-- Floating notification cards -->
+          <div class="notif-card notif-card-1">
+            <div class="notif-icon notif-icon-green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="notif-text">Exercice validé</div>
+              <div class="notif-sub">Module 2 · 08:24</div>
+            </div>
+          </div>
+
+          <div class="notif-card notif-card-2">
+            <div class="notif-icon notif-icon-coral">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2 L15 9 L22 9 L17 14 L19 21 L12 17 L5 21 L7 14 L2 9 L9 9 Z"/></svg>
+            </div>
+            <div>
+              <div class="notif-text">Série de 12 jours</div>
+              <div class="notif-sub">Bravo Marc · Continuez</div>
+            </div>
+          </div>
+
+          <div class="notif-card notif-card-3">
+            <div class="notif-icon notif-icon-gold">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5 A 2.5 2.5 0 0 1 6.5 17 H 20"/><path d="M6.5 2 H 20 V 22 H 6.5 A 2.5 2.5 0 0 1 4 19.5 V 4.5 A 2.5 2.5 0 0 1 6.5 2 Z"/></svg>
+            </div>
+            <div>
+              <div class="notif-text">Nouveau chapitre</div>
+              <div class="notif-sub">Anatomie débloquée</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="star">★</span> Rigueur scientifique</span>
+    <span class="marquee-item"><span class="star">★</span> Régularité sans effort</span>
+    <span class="marquee-item"><span class="star">★</span> Suivi sur 28 jours</span>
+    <span class="marquee-item"><span class="star">★</span> 30 jours pour changer d'avis</span>
+    <span class="marquee-item"><span class="star">★</span> Paiement protégé</span>
+    <span class="marquee-item"><span class="star">★</span> Sans abonnement caché</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item"><span class="star">★</span> Rigueur scientifique</span>
+    <span class="marquee-item"><span class="star">★</span> Régularité sans effort</span>
+    <span class="marquee-item"><span class="star">★</span> Suivi sur 28 jours</span>
+    <span class="marquee-item"><span class="star">★</span> 30 jours pour changer d'avis</span>
+    <span class="marquee-item"><span class="star">★</span> Paiement protégé</span>
+    <span class="marquee-item"><span class="star">★</span> Sans abonnement caché</span>
+  </div>
+</div>
+
+<!-- APPROCHE -->
+<section id="approche" class="section-cream">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Notre méthode</div>
+      <h2 class="section-title">Trois principes, <em>tenus rigoureusement.</em></h2>
+      <p class="section-lead">
+        Nous avons construit Vitalform sur la conviction qu'un bon programme de bien-être ne demande pas plus de temps — il demande mieux de structure. Voici les trois fondations qui nous guident.
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar">
+        <span class="pillar-number">01 / Pédagogie</span>
+        <svg class="pillar-illu" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="#ebe5d8"/>
+          <path d="M25 30 L 40 22 L 55 30 L 55 52 L 40 60 L 25 52 Z" fill="#1f3a2f"/>
+          <path d="M25 30 L 40 38 L 55 30" stroke="#fffef9" stroke-width="2" fill="none"/>
+          <path d="M40 38 L 40 60" stroke="#fffef9" stroke-width="2"/>
+          <circle cx="40" cy="22" r="3" fill="#e85d3a"/>
+        </svg>
+        <h3>Comprendre avant d'agir</h3>
+        <p>Chaque exercice est introduit par sa justification anatomique et physiologique. Vous savez ce que vous travaillez, pourquoi vous le travaillez, et comment mesurer votre progression. Pas de gestes mécaniques sans contexte.</p>
+      </div>
+
+      <div class="pillar">
+        <span class="pillar-number">02 / Régularité</span>
+        <svg class="pillar-illu" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="#ebe5d8"/>
+          <circle cx="40" cy="40" r="22" fill="none" stroke="#1f3a2f" stroke-width="3"/>
+          <path d="M40 22 L 40 40 L 52 48" stroke="#1f3a2f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="40" cy="22" r="3" fill="#e85d3a"/>
+          <circle cx="58" cy="40" r="2" fill="#1f3a2f"/>
+          <circle cx="40" cy="58" r="2" fill="#1f3a2f"/>
+          <circle cx="22" cy="40" r="2" fill="#1f3a2f"/>
+        </svg>
+        <h3>Mieux qu'un effort intense</h3>
+        <p>5 à 10 minutes par jour, sans matériel, depuis chez vous. Les recherches en activité physique adaptée sont sans appel : la régularité prime sur l'intensité. Nos programmes sont calibrés pour devenir un réflexe quotidien.</p>
+      </div>
+
+      <div class="pillar">
+        <span class="pillar-number">03 / Mesure</span>
+        <svg class="pillar-illu" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="#ebe5d8"/>
+          <line x1="20" y1="60" x2="60" y2="60" stroke="#1f3a2f" stroke-width="2"/>
+          <rect x="24" y="48" width="6" height="12" fill="#1f3a2f"/>
+          <rect x="34" y="38" width="6" height="22" fill="#1f3a2f"/>
+          <rect x="44" y="28" width="6" height="32" fill="#e85d3a"/>
+          <rect x="54" y="20" width="6" height="40" fill="#1f3a2f"/>
+        </svg>
+        <h3>Ce qui ne se mesure pas s'oublie</h3>
+        <p>Tableaux de suivi quotidiens, indicateurs de progression hebdomadaires, jalons sur 28 jours. Votre espace membre affiche en temps réel votre série en cours, votre temps cumulé et vos étapes franchies. Tout devient visible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUIT -->
+<section id="produit" class="section-paper">
+  <div class="container">
+    <div class="section-header left">
+      <div class="section-eyebrow">Le produit en détail</div>
+      <h2 class="section-title">Un programme complet, <em>livré sur votre plateforme.</em></h2>
+      <p class="section-lead">
+        À l'achat, vous accédez immédiatement à un espace membre privé qui héberge votre programme de A à Z. Pas de PDF perdu dans vos emails — une véritable application web pensée pour vous tenir engagé jusqu'au jour 28.
+      </p>
+    </div>
+
+    <div class="product-stage">
+      <ul class="product-features">
+        <li class="feature-row">
+          <span class="feature-num">01</span>
+          <div class="feature-body">
+            <h4>Espace membre privé et personnel</h4>
+            <p>Accès par email et mot de passe, depuis n'importe quel appareil — smartphone, tablette ou ordinateur. Vos données restent les vôtres, accessibles uniquement par vous.</p>
+          </div>
+        </li>
+        <li class="feature-row">
+          <span class="feature-num">02</span>
+          <div class="feature-body">
+            <h4>Plus de 15 vidéos d'exécution HD</h4>
+            <p>Chaque exercice est démontré dans une vidéo courte (4 à 8 minutes) : posture, respiration, tempo, erreurs à éviter. Streaming HD optimisé mobile, sous-titres français, vitesse de lecture ajustable.</p>
+          </div>
+        </li>
+        <li class="feature-row">
+          <span class="feature-num">03</span>
+          <div class="feature-body">
+            <h4>Ebook pédagogique de 52 pages</h4>
+            <p>Guide complet téléchargeable au format PDF : bases anatomiques vulgarisées, programme jour par jour détaillé, schémas illustrés, tableaux de suivi imprimables, FAQ et références scientifiques.</p>
+          </div>
+        </li>
+        <li class="feature-row">
+          <span class="feature-num">04</span>
+          <div class="feature-body">
+            <h4>Déblocage progressif (drip content)</h4>
+            <p>Le contenu s'ouvre jour après jour pour respecter votre rythme physiologique et maintenir votre engagement sur la durée. Pas de boulimie de contenu : chaque module attend son moment.</p>
+          </div>
+        </li>
+        <li class="feature-row">
+          <span class="feature-num">05</span>
+          <div class="feature-body">
+            <h4>Tableau de bord de progression</h4>
+            <p>Indicateurs en temps réel : pourcentage d'avancement, série en cours (streak), temps total pratiqué, modules complétés. Une vue claire de vos efforts, mise à jour à chaque exercice validé.</p>
+          </div>
+        </li>
+        <li class="feature-row">
+          <span class="feature-num">06</span>
+          <div class="feature-body">
+            <h4>Support email réactif</h4>
+            <p>Une question sur un exercice, un blocage technique, une demande de précision ? Notre équipe répond à tous les messages sous 48h ouvrées via contact@monvitalform.com, sans formulaire impersonnel.</p>
+          </div>
+        </li>
+        <li class="feature-row">
+          <span class="feature-num">07</span>
+          <div class="feature-body">
+            <h4>Garantie satisfait ou remboursé · 30 jours</h4>
+            <p>Vous testez le programme. Si à n'importe quel moment dans les 30 premiers jours il ne vous convient pas, un simple email suffit : nous procédons au remboursement intégral sans condition, sous 7 jours ouvrés.</p>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Platform browser mockup -->
+      <div class="product-visual">
+        <div class="platform-screenshot">
+          <div class="platform-screenshot-bar">
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="platform-screenshot-url">monvitalform.com/espace-membre</span>
+          </div>
+          <div class="platform-content">
+            <!-- Top stats -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+              <div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-mute); letter-spacing: 1px; margin-bottom: 4px;">VOTRE PROGRAMME</div>
+                <div style="font-family: 'Fraunces', serif; font-size: 22px; color: var(--forest-deep); font-weight: 500; letter-spacing: -0.5px;">Renforcement 28 jours</div>
+              </div>
+              <div style="width: 48px; height: 48px; background: var(--bg-cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-weight: 600; color: var(--forest-deep);">M</div>
+            </div>
+
+            <!-- Progress visualization -->
+            <div style="background: var(--forest-deep); border-radius: 16px; padding: 24px; margin-bottom: 20px; color: var(--bg-paper); position: relative; overflow: hidden;">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--amber); letter-spacing: 1px; margin-bottom: 8px;">PROGRESSION GLOBALE</div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px;">
+                <div style="font-family: 'Fraunces', serif; font-size: 40px; font-weight: 500; letter-spacing: -1.5px; line-height: 1;">43%</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--sage);">12 / 28 jours</div>
+              </div>
+              <div style="height: 6px; background: rgba(255,254,249,0.15); border-radius: 3px; overflow: hidden;">
+                <div style="width: 43%; height: 100%; background: var(--coral);"></div>
+              </div>
+            </div>
+
+            <!-- Calendar grid -->
+            <div style="margin-bottom: 16px;">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-mute); letter-spacing: 1px; margin-bottom: 12px;">CALENDRIER · SEMAINE 2</div>
+              <div class="calendar-mini">
+                <div class="cal-cell done">8</div>
+                <div class="cal-cell done">9</div>
+                <div class="cal-cell done">10</div>
+                <div class="cal-cell done">11</div>
+                <div class="cal-cell today">12</div>
+                <div class="cal-cell future">13</div>
+                <div class="cal-cell future">14</div>
+              </div>
+            </div>
+
+            <!-- Current module -->
+            <div style="background: var(--bg-cream); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; align-items: center; gap: 14px;">
+              <div style="width: 40px; height: 40px; background: var(--coral); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="font-family: 'Fraunces', serif; font-size: 14px; font-weight: 600; color: var(--forest-deep);">Jour 12 — Tonification ciblée</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-mute); margin-top: 2px;">8 MIN · DÉBLOQUÉ</div>
+              </div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--coral); font-weight: 600; letter-spacing: 0.5px;">EN COURS →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="section-cream">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Le parcours utilisateur</div>
+      <h2 class="section-title">De l'inscription au résultat, <em>en quatre étapes.</em></h2>
+      <p class="section-lead">
+        Nous avons éliminé toute friction technique. Votre expérience est conçue pour être fluide depuis le premier clic jusqu'au dernier jour de votre programme.
+      </p>
+    </div>
+
+    <div class="journey-flow">
+      <div class="journey-track">
+        <div class="journey-node">
+          <div class="journey-node-circle">01</div>
+          <h4>Évaluation personnalisée</h4>
+          <p>Un questionnaire structuré de 3 à 5 minutes adapte votre programme à votre profil, votre âge et vos objectifs.</p>
+        </div>
+        <div class="journey-node">
+          <div class="journey-node-circle">02</div>
+          <h4>Recommandation sur-mesure</h4>
+          <p>Vous découvrez le programme qui correspond à votre profil, avec une présentation détaillée de son contenu et de sa progression.</p>
+        </div>
+        <div class="journey-node">
+          <div class="journey-node-circle">03</div>
+          <h4>Paiement et accès immédiat</h4>
+          <p>Paiement en ligne protégé. Création automatique de votre espace membre privé avec identifiants envoyés par email.</p>
+        </div>
+        <div class="journey-node">
+          <div class="journey-node-circle">04</div>
+          <h4>Progression jour après jour</h4>
+          <p>Vous pratiquez 5 à 10 min/jour, le contenu se débloque, votre tableau de bord enregistre tout, vous avancez sans effort de planification.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATEFORME DEEP DIVE -->
+<section id="plateforme" class="section-paper">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">La plateforme en détail</div>
+      <h2 class="section-title">Pas un PDF, <em>une véritable application.</em></h2>
+      <p class="section-lead">
+        Votre espace membre est bien plus qu'un dossier de fichiers : c'est un environnement d'accompagnement structuré qui vous suit jour après jour, sur tous vos appareils, depuis votre navigateur web.
+      </p>
+    </div>
+
+    <div class="platform-feature-grid">
+      <div class="platform-feature">
+        <div class="platform-feature-tag">Tableau de bord</div>
+        <h3>Votre progression, en un coup d'œil.</h3>
+        <p>Le cœur de votre espace : trois indicateurs principaux affichés en permanence pour maintenir votre motivation et mesurer concrètement votre avancée.</p>
+        <div class="mini-stat-grid">
+          <div class="mini-stat">
+            <div class="mini-stat-label">Progression</div>
+            <div class="mini-stat-value">43%</div>
+            <div class="mini-stat-trend">▲ 12 / 28 jours</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Série en cours</div>
+            <div class="mini-stat-value">12j</div>
+            <div class="mini-stat-trend">▲ Record personnel</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="platform-feature dark">
+        <div class="platform-feature-tag">Calendrier 28 jours</div>
+        <h3>Chaque journée, un jalon visuel.</h3>
+        <p>Le calendrier de votre programme affiche en un coup d'œil les jours validés, le jour en cours et les jours à venir. Une vue claire qui transforme l'engagement en habitude.</p>
+        <div style="margin-top: 8px;">
+          <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;">
+            <div class="cal-cell done">1</div><div class="cal-cell done">2</div><div class="cal-cell done">3</div><div class="cal-cell done">4</div><div class="cal-cell done">5</div><div class="cal-cell done">6</div><div class="cal-cell done">7</div>
+            <div class="cal-cell done">8</div><div class="cal-cell done">9</div><div class="cal-cell done">10</div><div class="cal-cell done">11</div><div class="cal-cell today">12</div><div class="cal-cell future">13</div><div class="cal-cell future">14</div>
+            <div class="cal-cell future">15</div><div class="cal-cell future">16</div><div class="cal-cell future">17</div><div class="cal-cell future">18</div><div class="cal-cell future">19</div><div class="cal-cell future">20</div><div class="cal-cell future">21</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modules listing -->
+    <div style="margin-top: 60px; max-width: 800px; margin-left: auto; margin-right: auto;">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <div class="section-eyebrow" style="justify-content: center; display: inline-flex;">Vos modules</div>
+        <h3 style="font-family: 'Fraunces', serif; font-size: 32px; font-weight: 500; color: var(--forest-deep); letter-spacing: -0.8px; margin-top: 12px;">Semaine 2 — <em style="color: var(--coral); font-style: italic;">Renforcement progressif</em></h3>
+      </div>
+
+      <div class="modules-stack">
+        <div class="module-row">
+          <div class="module-status done">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="module-body">
+            <div class="module-title">Jour 8 — Reprise active</div>
+            <div class="module-meta">VIDÉO GUIDÉE · EXERCICE</div>
+          </div>
+          <div class="module-time">6 MIN</div>
+        </div>
+
+        <div class="module-row">
+          <div class="module-status done">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="module-body">
+            <div class="module-title">Jour 9 — Progression contrôlée</div>
+            <div class="module-meta">VIDÉO · LECTURE CHAP. 3</div>
+          </div>
+          <div class="module-time">9 MIN</div>
+        </div>
+
+        <div class="module-row">
+          <div class="module-status done">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="module-body">
+            <div class="module-title">Jour 10 — Endurance</div>
+            <div class="module-meta">VIDÉO · TABLEAU DE SUIVI</div>
+          </div>
+          <div class="module-time">8 MIN</div>
+        </div>
+
+        <div class="module-row">
+          <div class="module-status done">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="module-body">
+            <div class="module-title">Jour 11 — Récupération active</div>
+            <div class="module-meta">VIDÉO · RESPIRATION</div>
+          </div>
+          <div class="module-time">5 MIN</div>
+        </div>
+
+        <div class="module-row current">
+          <div class="module-status now">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <div class="module-body">
+            <div class="module-title">Jour 12 — Tonification ciblée</div>
+            <div class="module-meta">EN COURS · MODULE 2 SUR 3</div>
+          </div>
+          <div class="module-time">8 MIN</div>
+        </div>
+
+        <div class="module-row">
+          <div class="module-status locked">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v4H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 1 1 6 0v4H9z"/></svg>
+          </div>
+          <div class="module-body">
+            <div class="module-title">Jour 13 — Consolidation</div>
+            <div class="module-meta">DÉBLOQUÉ DANS 14H 23MIN</div>
+          </div>
+          <div class="module-time">7 MIN</div>
+        </div>
+
+        <div class="module-row">
+          <div class="module-status locked">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v4H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 1 1 6 0v4H9z"/></svg>
+          </div>
+          <div class="module-body">
+            <div class="module-title">Jour 14 — Bilan de semaine</div>
+            <div class="module-meta">DÉBLOQUÉ DANS 2 JOURS</div>
+          </div>
+          <div class="module-time">10 MIN</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="confiance" class="section-cream">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Engagements concrets</div>
+      <h2 class="section-title">Pas de promesses creuses, <em>juste des faits.</em></h2>
+      <p class="section-lead">
+        Le bien-être digital regorge de discours marketing creux. Nous préférons les faits — vérifiables, simples, tenus.
+      </p>
+    </div>
+
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Une marque qui existe vraiment</h4>
+        <p>Société britannique enregistrée sous le numéro 17199867. Adresse, statuts et dirigeant publics. Vérifiable en deux clics, comme toute entreprise sérieuse.</p>
+      </div>
+
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h4>Paiement protégé</h4>
+        <p>Vos données bancaires ne transitent jamais par nos serveurs. Le paiement est traité par les standards de sécurité les plus exigeants du e-commerce mondial.</p>
+      </div>
+
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 5-3.5 9-9 9s-9-4-9-9 3.5-9 9-9c2.5 0 4.8 1 6.5 2.5"/></svg>
+        </div>
+        <h4>Vos données vous appartiennent</h4>
+        <p>Pas de revente, pas de partage avec des tiers, suppression à tout moment sur simple demande. Le minimum nécessaire, rien de plus.</p>
+      </div>
+
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h4>30 jours pour changer d'avis</h4>
+        <p>Vous testez, vous décidez. Si le programme ne vous convient pas, un email suffit : remboursement intégral sous 7 jours, sans justification ni paperasse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="a-propos" class="section-dark">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-eyebrow">À propos de Vitalform</div>
+        <h2 class="section-title">Bâtir une marque <em>de confiance.</em></h2>
+        <p style="font-size: 17px; color: var(--sage); margin-bottom: 32px; line-height: 1.6;">
+          Vitalform Ltd est une société britannique fondée en 2026 avec une conviction simple : le marché du bien-être digital a perdu en sérieux ce qu'il a gagné en volume. Nous construisons l'inverse.
+        </p>
+        <div class="about-prose">
+          <p><span class="lead-letter">N</span>os programmes ne sortent pas d'un atelier de copywriting. Ils sont conçus à partir de la littérature scientifique en kinésithérapie, sciences du sport et activité physique adaptée — puis vulgarisés pour que chacun puisse les pratiquer.</p>
+          <p>Nous croyons au format court (5–10 min/jour), au déroulé sur 28 jours, au déblocage progressif, et au remboursement sans condition. C'est l'inverse de la promesse miraculeuse.</p>
+        </div>
+      </div>
+
+      <div class="about-facts">
+        <div class="fact-card">
+          <div class="fact-label">Forme juridique</div>
+          <div class="fact-value">Private Limited Company (Ltd)</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Numéro Companies House</div>
+          <div class="fact-value">17199867</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Siège social</div>
+          <div class="fact-value">71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Activité</div>
+          <div class="fact-value">Conception et distribution de programmes digitaux de bien-être (SIC 85590, 58190)</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Marchés cibles</div>
+          <div class="fact-value">France, Belgique, Suisse, Luxembourg, Canada francophone</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Lancement officiel</div>
+          <div class="fact-value">Été 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section-paper">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Questions fréquentes</div>
+      <h2 class="section-title">Tout ce que vous <em>voulez savoir.</em></h2>
+      <p class="section-lead">
+        Vous avez une autre question ? Écrivez-nous, nous répondons sous 48h ouvrées.
+      </p>
+    </div>
+
+    <div class="faq-stack">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          À qui s'adressent les programmes Vitalform ?
+          <span class="faq-toggle"></span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Nos programmes s'adressent à tout adulte souhaitant améliorer sa forme physique et son bien-être au quotidien, depuis chez lui, sans matériel particulier. Ils sont conçus pour s'adapter à différents niveaux de pratique et différents âges. Notre première gamme cible spécifiquement le renforcement du plancher pelvien chez l'homme et la condition physique générale, mais d'autres thématiques (sommeil, posture, stress) seront développées progressivement.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Combien de temps faut-il consacrer par jour ?
+          <span class="faq-toggle"></span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Entre 5 et 10 minutes par jour suffisent pour suivre nos programmes. C'est précisément ce qui les rend tenables sur 28 jours : un engagement minimal mais quotidien, plus efficace qu'une longue séance hebdomadaire selon les recommandations scientifiques actuelles en activité physique adaptée. La régularité prime sur l'intensité — c'est une conviction structurelle de notre méthode.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Comment fonctionne l'accès au programme ?
+          <span class="faq-toggle"></span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Immédiatement après votre achat, vous recevez un email avec vos identifiants d'accès à votre espace membre privé. Vous vous connectez sur notre plateforme depuis n'importe quel appareil (smartphone, tablette, ordinateur). Votre programme se débloque ensuite jour après jour : chaque matin à 6h, le nouveau contenu du jour devient accessible (vidéos, lectures, exercices à pratiquer). Vous gardez l'accès à vie au programme acheté, même après les 28 jours.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Quel est le prix d'un programme ?
+          <span class="faq-toggle"></span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Nos programmes seront proposés entre 19€ et 49€ selon la spécialisation et le volume de contenu. Il s'agit d'un achat unique, sans abonnement, sans renouvellement automatique. Vous payez une seule fois et conservez l'accès à vie au programme acheté. Aucun frais caché, aucun upsell agressif au paiement.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Et si le programme ne me convient pas ?
+          <span class="faq-toggle"></span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Tous nos programmes sont accompagnés d'une garantie satisfait ou remboursé de 30 jours, sans condition. Si vous estimez que le programme ne correspond pas à vos attentes, vous nous envoyez un simple email à contact@monvitalform.com en mentionnant votre commande et nous procédons au remboursement intégral sous 7 jours ouvrés, sur le moyen de paiement initial. Aucune justification n'est demandée.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Vos programmes remplacent-ils un avis médical ?
+          <span class="faq-toggle"></span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Non. Nos programmes sont des contenus éducatifs et de bien-être qui s'appuient sur la littérature scientifique en kinésithérapie et sport. Ils ne se substituent en aucun cas à un avis médical professionnel. Si vous souffrez d'une condition médicale particulière, d'une douleur persistante ou d'un trouble diagnostiqué, nous vous recommandons systématiquement de consulter un professionnel de santé (kinésithérapeute, médecin du sport, généraliste) avant de commencer un programme.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Comment sont sécurisées mes données ?
+          <span class="faq-toggle"></span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Nous appliquons les standards de sécurité habituels du web : connexions chiffrées, accès restreint, sauvegardes régulières. Vos données bancaires sont traitées par notre partenaire de paiement et ne nous parviennent jamais. Le reste (vos coordonnées, votre progression dans le programme) reste sur des serveurs européens, n'est jamais revendu, et peut être supprimé à votre demande en écrivant à contact@monvitalform.com.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Quand seront lancés vos premiers programmes ?
+          <span class="faq-toggle"></span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Le lancement officiel commercial est prévu pour l'été 2026. Nous finalisons actuellement nos premiers contenus avec des experts en kinésithérapie et activité physique adaptée. Pour être informé en avant-première du lancement et bénéficier d'une remise sur le premier achat, contactez-nous à contact@monvitalform.com avec en objet "Préinscription".
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-cream">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Nous contacter</div>
+      <h2 class="section-title">Une question ? <em>Écrivez-nous.</em></h2>
+      <p class="section-lead">
+        Notre équipe répond à toute sollicitation sous 48h ouvrées, par email direct, sans formulaire impersonnel.
+      </p>
+    </div>
+
+    <div class="contact-stage">
+      <div class="contact-card">
+        <div class="contact-card-eyebrow">Coordonnées officielles</div>
+        <h3>Vitalform Ltd</h3>
+        <p>Société britannique enregistrée auprès de Companies House. Activité 100% digitale, contenus accessibles depuis votre espace membre personnel en ligne.</p>
+
+        <ul class="contact-info-list">
+          <li class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <strong>Siège social</strong>
+              <span>71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom</span>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <strong>Numéro Companies House</strong>
+              <span>17199867</span>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <strong>Email de contact</strong>
+              <a href="mailto:contact@monvitalform.com">contact@monvitalform.com</a>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <strong>Délai de réponse</strong>
+              <span>Sous 48h ouvrées (jours ouvrés UK)</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact-aside">
+        <div class="contact-aside-card">
+          <h4>Écrivez-nous directement</h4>
+          <p>Cliquez sur le bouton ci-dessous pour ouvrir votre client email avec notre adresse pré-remplie. Pour toute demande commerciale, presse, partenariat ou support.</p>
+          <a href="mailto:contact@monvitalform.com" class="contact-mail-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Ouvrir mon email
+          </a>
+        </div>
+
+        <div class="contact-aside-card">
+          <h4>Préinscription</h4>
+          <p>Soyez informé en avant-première du lancement officiel et bénéficiez d'une remise de bienvenue sur votre premier achat. Envoyez-nous un email avec en objet "Préinscription".</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <svg class="logo-glyph" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16" fill="#4a7058"/>
+            <path d="M11 13 L18 25 L25 13" stroke="#fffef9" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18" cy="10" r="1.8" fill="#e85d3a"/>
+          </svg>
+          <span class="logo-name" style="color: #fffef9;">Vitalform</span>
+        </a>
+        <p class="footer-brand-text">
+          Programmes digitaux de bien-être structurés, conçus pour <em>tenir leurs promesses</em> jour après jour.
+        </p>
+        <div class="footer-corp">
+          VITALFORM LTD<br>
+          71-75 Shelton Street, Covent Garden<br>
+          London, WC2H 9JQ, United Kingdom<br>
+          Company number: 17199867
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Produit</h5>
+        <ul>
+          <li><a href="#approche">Approche</a></li>
+          <li><a href="#produit">Produit</a></li>
+          <li><a href="#plateforme">Plateforme</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Société</h5>
+        <ul>
+          <li><a href="#a-propos">À propos</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Légal</h5>
+        <ul>
+          <li><a href="#mentions-legales">Mentions légales</a></li>
+          <li><a href="#confidentialite">Confidentialité</a></li>
+          <li><a href="#cgv">CGV</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Vitalform Ltd · All rights reserved</div>
+      <div>contact@monvitalform.com</div>
+    </div>
+  </div>
+</footer>
+
+<!-- LEGAL PAGES -->
+<section id="mentions-legales" class="legal-page">
+  <div class="container">
+    <div class="legal-inner">
+      <div class="section-eyebrow">Information légale</div>
+      <h2>Mentions légales</h2>
+
+      <h3>Éditeur du site</h3>
+      <p>
+        Le site monvitalform.com est édité par <strong>VITALFORM LTD</strong>, société immatriculée au Royaume-Uni auprès de Companies House sous le numéro <strong>17199867</strong>.
+      </p>
+      <p>
+        <strong>Siège social :</strong> 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom<br>
+        <strong>Email :</strong> contact@monvitalform.com<br>
+        <strong>Forme juridique :</strong> Private Limited Company (Ltd)<br>
+        <strong>Codes d'activité (SIC) :</strong> 85590 (Other education n.e.c.), 58190 (Other publishing activities), 47910 (Retail sale via mail order houses or via Internet)
+      </p>
+
+      <h3>Hébergement</h3>
+      <p>
+        Le site est hébergé par GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis. GitHub est certifié SOC 2 Type II et conforme RGPD pour les transferts internationaux de données via les Clauses Contractuelles Types (Standard Contractual Clauses) approuvées par la Commission européenne.
+      </p>
+
+      <h3>Propriété intellectuelle</h3>
+      <p>
+        L'ensemble des contenus présents sur ce site (textes, images, logos, vidéos, code source, illustrations, méthodes pédagogiques) est la propriété exclusive de Vitalform Ltd ou de ses partenaires sous licence. Toute reproduction, diffusion, exploitation ou modification, totale ou partielle, sans autorisation préalable écrite est strictement interdite et constitue une contrefaçon sanctionnée par les articles L.335-2 et suivants du Code de la propriété intellectuelle français et leurs équivalents britanniques (Copyright, Designs and Patents Act 1988).
+      </p>
+
+      <h3>Loi applicable et juridiction</h3>
+      <p>
+        Le présent site et toute relation commerciale avec Vitalform Ltd sont soumis au droit anglais et gallois. Tout litige relatif à l'interprétation ou à l'exécution des présentes mentions légales relève de la compétence exclusive des tribunaux de Londres, sous réserve de l'application des règles de protection des consommateurs prévues par leur droit national (notamment les dispositions impératives du droit français pour les consommateurs résidant en France).
+      </p>
+
+      <h3>Crédits</h3>
+      <p>
+        Conception et développement : Vitalform Ltd. Typographie : Fraunces (Undercase Type), Geist (Vercel), JetBrains Mono (JetBrains) — toutes sous licence SIL Open Font.
+      </p>
+
+      <a href="#" class="legal-back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Retour à l'accueil
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="confidentialite" class="legal-page">
+  <div class="container">
+    <div class="legal-inner">
+      <div class="section-eyebrow">RGPD · UK GDPR</div>
+      <h2>Politique de confidentialité</h2>
+
+      <p>
+        Vitalform Ltd s'engage à respecter votre vie privée et à protéger vos données personnelles conformément au Règlement Général sur la Protection des Données (RGPD - Règlement UE 2016/679), au UK Data Protection Act 2018 et au UK GDPR.
+      </p>
+
+      <h3>Responsable du traitement</h3>
+      <p>
+        Le responsable du traitement des données est <strong>VITALFORM LTD</strong>, immatriculée sous le numéro 17199867, siège social 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom. Pour toute question relative à vos données personnelles, contactez-nous à contact@monvitalform.com.
+      </p>
+
+      <h3>Données collectées</h3>
+      <p>
+        Lorsque vous nous contactez via l'adresse contact@monvitalform.com, nous collectons uniquement les données que vous nous fournissez volontairement : nom, adresse email et contenu de votre message. Aucune donnée de navigation, aucun cookie de tracking et aucune donnée de localisation ne sont actuellement collectés sur ce site vitrine.
+      </p>
+      <p>
+        Lors du lancement commercial, des données complémentaires seront collectées dans le cadre de l'achat de programmes (adresse de facturation, données de paiement traitées par notre processeur de paiement partenaire certifié, données d'usage de l'espace membre). Une mise à jour de cette politique précisera alors ces traitements.
+      </p>
+
+      <h3>Finalités du traitement</h3>
+      <p>
+        Vos données sont utilisées exclusivement pour : (1) répondre à vos demandes de contact, (2) vous tenir informé du lancement de nos programmes si vous nous en faites la demande explicite, (3) respecter nos obligations légales et fiscales le cas échéant.
+      </p>
+
+      <h3>Base légale</h3>
+      <p>
+        Le traitement de vos données repose sur votre consentement (art. 6.1.a RGPD) lorsque vous nous contactez volontairement, et sur notre intérêt légitime à répondre aux sollicitations commerciales (art. 6.1.f RGPD).
+      </p>
+
+      <h3>Conservation</h3>
+      <p>
+        Vos données sont conservées pendant la durée nécessaire au traitement de votre demande, puis archivées pendant 3 ans à des fins de preuve, conformément à la législation applicable. Au-delà, elles sont supprimées de manière sécurisée et irréversible.
+      </p>
+
+      <h3>Destinataires des données</h3>
+      <p>
+        Vos données ne sont jamais cédées, louées ou vendues à des tiers. Elles sont accessibles uniquement à notre équipe interne dûment habilitée. Notre service de messagerie (Gmail by Google) est conforme aux exigences RGPD pour les transferts hors UE (Clauses Contractuelles Types approuvées par la Commission européenne).
+      </p>
+
+      <h3>Vos droits</h3>
+      <p>
+        Conformément au RGPD, vous disposez à tout moment des droits suivants sur vos données personnelles : droit d'accès, droit de rectification, droit à l'effacement ("droit à l'oubli"), droit à la limitation du traitement, droit à la portabilité, droit d'opposition. Pour exercer ces droits, écrivez-nous à contact@monvitalform.com avec une preuve d'identité. Nous nous engageons à répondre dans un délai d'un mois maximum.
+      </p>
+      <p>
+        Vous disposez également du droit d'introduire une réclamation auprès de la CNIL (Commission nationale de l'informatique et des libertés, autorité française) ou de l'ICO (Information Commissioner's Office, autorité britannique) en cas de manquement avéré à ces obligations.
+      </p>
+
+      <h3>Cookies et traceurs</h3>
+      <p>
+        Ce site vitrine n'utilise actuellement aucun cookie de tracking, d'analytics ou de publicité. Lors du lancement commercial, une politique de cookies détaillée sera publiée et un bandeau de consentement conforme RGPD (ePrivacy) sera mis en place avant tout dépôt de cookie non strictement nécessaire.
+      </p>
+
+      <h3>Sécurité</h3>
+      <p>
+        Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos données contre tout accès non autorisé, modification, divulgation ou destruction : chiffrement TLS pour toutes les communications, accès restreint aux personnes habilitées, sauvegardes régulières.
+      </p>
+
+      <h3>Modifications</h3>
+      <p>
+        Cette politique peut être mise à jour à tout moment. La version applicable est celle disponible sur le site au jour de votre interaction. Date de dernière mise à jour : Mai 2026.
+      </p>
+
+      <a href="#" class="legal-back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Retour à l'accueil
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="cgv" class="legal-page">
+  <div class="container">
+    <div class="legal-inner">
+      <div class="section-eyebrow">Conditions commerciales</div>
+      <h2>Conditions Générales de Vente</h2>
+
+      <p>
+        Les présentes Conditions Générales de Vente (CGV) régiront toute transaction commerciale réalisée via le site monvitalform.com à compter du lancement commercial officiel de Vitalform Ltd, prévu pour l'été 2026.
+      </p>
+
+      <h3>Article 1 — Objet</h3>
+      <p>
+        Vitalform Ltd commercialise des programmes digitaux d'exercices physiques et de bien-être, sous forme de contenus numériques téléchargeables (ebooks au format PDF, vidéos en streaming, tableaux de suivi) accessibles via un espace membre personnel en ligne sécurisé.
+      </p>
+
+      <h3>Article 2 — Acceptation des conditions</h3>
+      <p>
+        Toute commande passée sur le site monvitalform.com implique l'acceptation pleine et entière des présentes CGV par l'acheteur. Aucune dérogation ne peut être apportée sans accord écrit préalable de Vitalform Ltd. L'acheteur déclare avoir pris connaissance des CGV avant la validation de sa commande.
+      </p>
+
+      <h3>Article 3 — Prix et paiement</h3>
+      <p>
+        Les prix sont indiqués en euros (€) toutes taxes comprises (TTC), variables entre 19€ et 49€ selon le programme acheté. Le paiement s'effectue exclusivement en ligne via un processeur de paiement certifié aux plus hauts standards de sécurité du e-commerce. Vitalform Ltd n'a jamais accès à vos données bancaires complètes. Tous nos produits sont des achats uniques, sans abonnement ni renouvellement automatique.
+      </p>
+
+      <h3>Article 4 — Livraison du produit</h3>
+      <p>
+        L'accès aux programmes est délivré immédiatement après confirmation du paiement, via email contenant les identifiants de connexion à votre espace membre. Les contenus se débloquent ensuite progressivement selon le calendrier du programme (drip content) : chaque jour, le module correspondant devient accessible à 6h du matin (heure de Paris).
+      </p>
+
+      <h3>Article 5 — Droit de rétractation</h3>
+      <p>
+        Conformément à la Directive 2011/83/UE et aux dispositions équivalentes du droit britannique (Consumer Contracts Regulations 2013), l'acheteur consommateur dispose d'un délai de 14 jours à compter de l'achat pour exercer son droit de rétractation, sans avoir à justifier de motif. Toutefois, pour les contenus numériques livrés immédiatement après l'achat, ce droit s'applique uniquement si l'acheteur n'a pas renoncé expressément à ce droit lors de la commande (case à cocher obligatoire au checkout, mentionnée clairement avant validation).
+      </p>
+
+      <h3>Article 6 — Garantie satisfait ou remboursé · 30 jours</h3>
+      <p>
+        Au-delà du droit de rétractation légal, Vitalform Ltd offre une garantie commerciale "satisfait ou remboursé" de 30 jours, sans condition. Pour en bénéficier, il suffit d'écrire à contact@monvitalform.com en précisant la commande concernée. Le remboursement intégral est effectué sous 7 jours ouvrés sur le moyen de paiement initial. Aucune justification n'est demandée.
+      </p>
+
+      <h3>Article 7 — Propriété intellectuelle</h3>
+      <p>
+        Tous les contenus (textes, vidéos, schémas, méthodes pédagogiques) sont la propriété exclusive de Vitalform Ltd. L'acheteur dispose d'une licence personnelle, non-exclusive, non-transférable et non-commerciale pour son usage privé uniquement. Toute revente, diffusion publique, partage de compte ou copie est strictement interdite et passible de poursuites.
+      </p>
+
+      <h3>Article 8 — Limitation de responsabilité et avis médical</h3>
+      <p>
+        Les programmes Vitalform sont des contenus éducatifs et de bien-être. Ils ne constituent en aucun cas un avis médical, un diagnostic ou un traitement médical. Toute personne souffrant d'une pathologie, ayant des inquiétudes pour sa santé, ou présentant un facteur de risque particulier doit consulter un professionnel de santé qualifié avant de commencer un programme. Vitalform Ltd ne pourra être tenu responsable de toute conséquence résultant d'une mauvaise utilisation des programmes ou d'une pratique non adaptée à la condition physique de l'utilisateur.
+      </p>
+
+      <h3>Article 9 — Service client</h3>
+      <p>
+        Toute question, réclamation ou demande relative à une commande peut être adressée à contact@monvitalform.com. Nous nous engageons à répondre sous 48h ouvrées (jours ouvrés UK, hors jours fériés).
+      </p>
+
+      <h3>Article 10 — Données personnelles</h3>
+      <p>
+        Le traitement des données personnelles des acheteurs est régi par notre Politique de confidentialité, conforme au RGPD (UE) et au UK GDPR (Royaume-Uni). Cette politique est accessible à tout moment depuis le pied de page du site.
+      </p>
+
+      <h3>Article 11 — Loi applicable et règlement des litiges</h3>
+      <p>
+        Les présentes CGV sont soumises au droit anglais et gallois. Tout litige sera traité par les tribunaux compétents de Londres, sous réserve des règles de protection des consommateurs applicables dans le pays de résidence de l'acheteur (notamment pour les consommateurs résidant en France ou dans l'Union européenne, qui bénéficient des protections impératives de leur droit national).
+      </p>
+      <p>
+        Conformément à l'article L.616-1 du Code de la consommation français, l'acheteur consommateur résidant en France peut recourir gratuitement à un médiateur de la consommation en cas de litige non résolu amiablement avec Vitalform Ltd.
+      </p>
+
+      <h3>Article 12 — Modifications</h3>
+      <p>
+        Vitalform Ltd se réserve le droit de modifier les présentes CGV à tout moment. Les CGV applicables sont celles en vigueur au jour de l'achat. Toute modification fera l'objet d'une publication sur le site avec mention de la date de mise à jour.
+      </p>
+
+      <p style="margin-top: 40px; font-style: italic; color: var(--ink-mute); font-size: 14px;">
+        Les présentes CGV constituent une version préliminaire publiée en attente du lancement commercial. Une version finale, validée juridiquement par notre conseil, sera publiée au lancement officiel des ventes.
+      </p>
+
+      <a href="#" class="legal-back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Retour à l'accueil
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  function toggleFaq(button) {
+    const item = button.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target && !target.classList.contains('legal-page')) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Subtle parallax on hero phone
+  const phone = document.querySelector('.phone-3d');
+  if (phone) {
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 8;
+      const y = (e.clientY / window.innerHeight - 0.5) * 8;
+      phone.style.transform = `rotate(-6deg) translate(${x}px, ${y}px)`;
+    });
+  }
+</script>
+
+</body>
+</html>
